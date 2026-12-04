@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PayTail — Everyday Solana Checkout in Local Currency</title>
+    <meta
+      name="description"
+      content="Pay any Solana Pay invoice or X Blink in local currency using whatever long-tail Solana token you already hold — with automatic spoof-token shielding."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar no-print">
+        <div class="topbar-inner">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <rect width="28" height="28" rx="8" fill="#4F46E5" />
+                <path
+                  d="M8.5 14.5L12 18L19.5 10.5"
+                  stroke="#FFFFFF"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div>
+              <div class="brand-title-row">
+                <span class="brand-name">PayTail</span>
+                <span class="brand-tag">Local Currency Checkout</span>
+              </div>
+              <p class="brand-sub">Pay with any safe token in your wallet — no crypto math required</p>
+            </div>
+          </div>
+
+          <div class="topbar-controls">
+            <label class="mode-toggle" title="Use Solana Devnet test transactions so anyone can test signing & receipt without mainnet funds">
+              <input type="checkbox" id="devnetDemoToggle" checked />
+              <span class="toggle-pill">Judge Devnet Test Mode</span>
+            </label>
+
+            <button type="button" class="data-drawer-btn" id="toggleDataDrawer" aria-expanded="false">
+              <span class="status-dot" id="dataModeDot"></span>
+              <span id="dataModeLabel">Verified CoinGecko Data</span>
+              <span class="chevron" aria-hidden="true">▾</span>
+            </button>
+          </div>
+        </div>
+
+        <section class="data-drawer hidden" id="dataDrawer" aria-label="Data Provenance and Cache Details">
+          <div class="data-drawer-grid">
+            <div>
+              <span class="meta-k">Data Source Mode</span>
+              <strong class="meta-v" id="drawerModeValue">Loading…</strong>
+              <p class="meta-note" id="drawerFallbackNote"></p>
+            </div>
+            <div>
+              <span class="meta-k">FX Snapshot &amp; Cache Policy</span>
+              <strong class="meta-v" id="drawerTimestamp">—</strong>
+              <p class="meta-note">FX/Balances cached 30s · Token security/pools cached 5m (strictly &lt; 24h).</p>
+            </div>
+            <div>
+              <span class="meta-k">CoinGecko Endpoints Used</span>
+              <ul class="endpoint-list" id="drawerEndpoints"></ul>
+            </div>
+          </div>
+        </section>
+      </header>
+
+      <main class="checkout-container">
+        <nav class="stepper no-print" aria-label="Checkout progress">
+          <button type="button" class="step-pill active" data-step="1" id="stepBtn1">
+            <span class="step-num">1</span>
+            <span>Invoice</span>
+          </button>
+          <span class="step-sep" aria-hidden="true">→</span>
+          <button type="button" class="step-pill" data-step="2" id="stepBtn2">
+            <span class="step-num">2</span>
+            <span>Pick Any Token</span>
+          </button>
+          <span class="step-sep" aria-hidden="true">→</span>
+          <button type="button" class="step-pill" data-step="3" id="stepBtn3">
+            <span class="step-num">3</span>
+            <span>1-Tap Pay &amp; Receipt</span>
+          </button>
+        </nav>
+
+        <!-- STEP 1: INVOICE & BLINK PREVIEW -->
+        <section class="step-view active" id="stepView1" aria-labelledby="step1Heading">
+          <div class="split-grid">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <span class="eyebrow">Step 1 · Merchant Request</span>
+                  <h1 id="step1Heading">Create or pick an everyday invoice</h1>
+                </div>
+                <span class="safe-pill">12 Local Currencies</span>
+              </div>
+
+              <div class="preset-row" id="invoicePresetsRow" aria-label="Sample invoices"></div>
+
+              <form id="invoiceForm" class="form-stack">
+                <div class="field-row two-col">
+                  <label class="field">
+                    <span>Business / Recipient Name</span>
+                    <input type="text" id="merchantNameInput" maxlength="64" required value="Kyoto Matcha Studio" />
+                  </label>
+                  <label class="field">
+                    <span>What is this payment for?</span>
+                    <input type="text" id="memoInput" maxlength="120" required value="Ceremonial Uji Matcha &amp; Pastry Set" />
+                  </label>
+                </div>
+
+                <div class="field-row amount-currency-row">
+                  <label class="field">
+                    <span>Amount in Local Currency</span>
+                    <input type="number" id="fiatAmountInput" min="0.01" step="any" required value="4500" />
+                  </label>
+                  <label class="field">
+                    <span>Local Currency</span>
+                    <select id="fiatCurrencySelect"></select>
+                  </label>
+                </div>
+
+                <label class="field">
+                  <span>Merchant Solana Wallet (receives USDC)</span>
+                  <input
+                    type="text"
+                    id="recipientInput"
+                    class="mono-input"
+                    required
+                    value="7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU"
+                  />
+                </label>
+
+                <div class="conversion-summary" id="liveConversionSummary">
+                  <div>
+                    <span class="meta-k">Customer pays</span>
+                    <strong class="big-fiat" id="summaryFiatDisplay">¥4,500</strong>
+                  </div>
+                  <div class="arrow-mid" aria-hidden="true">≈</div>
+                  <div>
+                    <span class="meta-k">Merchant settles</span>
+                    <strong id="summaryUsdcDisplay">29.72 USDC</strong>
+                    <span class="sub-sol" id="summarySolDisplay">or ~0.1594 SOL</span>
+                  </div>
+                </div>
+
+                <div class="action-row">
+                  <button type="submit" class="btn-secondary" id="createInvoiceBtn">
+                    Update QR &amp; Blink
+                  </button>
+                  <button type="button" class="btn-primary" id="continueToPayBtn">
+                    Continue to Pay →
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="side-stack">
+              <div class="card qr-card">
+                <div class="card-head compact">
+                  <div>
+                    <span class="eyebrow">Solana Pay QR</span>
+                    <h2 id="qrMerchantTitle">Kyoto Matcha Studio</h2>
+                  </div>
+                  <strong class="qr-fiat-tag" id="qrFiatTag">¥4,500</strong>
+                </div>
+
+                <div class="qr-frame" id="qrSvgContainer" aria-live="polite"></div>
+
+                <p class="qr-caption" id="qrCaption">
+                  Scan with any Solana Pay mobile wallet, or share the interactive X Blink below.
+                </p>
+
+                <div class="copy-row">
+                  <button type="button" class="btn-ghost" id="copyShareBtn">Copy Checkout Link</button>
+                  <button type="button" class="btn-ghost" id="copyBlinkBtn">Copy Blink Action URL</button>
+                </div>
+              </div>
+
+              <div class="card blink-preview-card">
+                <div class="blink-header">
+                  <span class="blink-badge">X / Dialect Blink Preview</span>
+                  <span class="blink-spec">Actions v2.2 · actions.json</span>
+                </div>
+                <div class="blink-body">
+                  <div class="blink-banner">
+                    <div class="blink-banner-brand">PayTail Checkout</div>
+                    <div class="blink-banner-amount" id="blinkAmountText">¥4,500</div>
+                    <div class="blink-banner-sub" id="blinkSubText">≈ 29.72 USDC · Automatic Spoof Shield</div>
+                  </div>
+                  <div class="blink-copy">
+                    <strong id="blinkTitle">Pay Kyoto Matcha Studio · ¥4,500</strong>
+                    <p id="blinkDescription">
+                      Settles USDC to merchant using your safest liquid token.
+                    </p>
+                  </div>
+                  <div class="blink-buttons" id="blinkButtonsPreview">
+                    <span class="blink-cta-chip">1-Tap Best Safe Token</span>
+                    <span class="blink-cta-chip muted">Pay with SOL</span>
+                    <span class="blink-cta-chip muted">Pay with USDC</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 2: PICK ANY TOKEN + SPOOF SHIELD -->
+        <section class="step-view" id="stepView2" aria-labelledby="step2Heading">
+          <div class="checkout-summary-bar card compact-bar">
+            <div>
+              <span class="meta-k">Paying</span>
+              <strong id="step2MerchantName">Kyoto Matcha Studio</strong>
+              <span class="muted-sep">·</span>
+              <span class="muted-text" id="step2Memo">Ceremonial Uji Matcha &amp; Pastry Set</span>
+            </div>
+            <div class="bar-right">
+              <strong class="bar-fiat" id="step2FiatTotal">¥4,500</strong>
+              <span class="bar-usdc" id="step2UsdcTotal">(29.72 USDC)</span>
+              <button type="button" class="link-btn" id="editInvoiceLink">Change</button>
+            </div>
+          </div>
+
+          <div class="card wallet-card">
+            <div class="card-head">
+              <div>
+                <span class="eyebrow">Step 2 · Automatic Safety &amp; Balance Scan</span>
+                <h2 id="step2Heading">Pick any safe token in your wallet</h2>
+              </div>
+              <button type="button" class="btn-secondary" id="connectBrowserWalletBtn">
+                Connect Phantom / Solflare
+              </button>
+            </div>
+
+            <div class="wallet-presets" id="walletPresetsRow" aria-label="Demo consumer wallets"></div>
+
+            <form id="customWalletForm" class="wallet-address-form">
+              <input
+                type="text"
+                id="walletAddressInput"
+                class="mono-input"
+                placeholder="Or paste any Solana wallet address…"
+                aria-label="Solana wallet address"
+              />
+              <button type="submit" class="btn-secondary">Scan Wallet</button>
+            </form>
+
+            <div id="walletNotice" class="notice-banner hidden" role="status"></div>
+
+            <div id="tokenSectionsWrapper">
+              <div class="section-label-row">
+                <h3>Ready to Spend (Shown in <span id="activeCurrencyLabel">JPY</span>)</h3>
+                <span class="section-sub" id="spendableTotalText"></span>
+              </div>
+
+              <div class="token-list" id="spendableTokensList"></div>
+
+              <div class="blocked-section hidden" id="blockedSection">
+                <div class="section-label-row">
+                  <h3>Protected / Unavailable Holdings</h3>
+                  <span class="section-sub">Automatically blocked or insufficient for this invoice</span>
+                </div>
+                <div class="token-list" id="blockedTokensList"></div>
+              </div>
+
+              <details class="spoof-tray hidden" id="quarantinedTray">
+                <summary id="quarantinedSummary">
+                  Shielded: 0 Unverified / Look-alike Tokens Hidden
+                </summary>
+                <p class="spoof-explainer">
+                  Look-alike scam tokens often impersonate USDC, JUP, or SOL with zero real market value
+                  (<code>value_usd: null</code>). PayTail hides them automatically so you never approve a scam token.
+                </p>
+                <ul class="quarantined-list" id="quarantinedTokensList"></ul>
+              </details>
+            </div>
+
+            <div class="pay-footer-bar">
+              <div class="selected-summary" id="selectedTokenSummary">
+                Select a safe token above to preview your 1-tap checkout.
+              </div>
+              <div class="pay-cta-group">
+                <button type="button" class="btn-secondary hidden" id="signWithWalletBtn">
+                  Sign in Wallet
+                </button>
+                <button type="button" class="btn-primary btn-lg" id="payNowBtn" disabled>
+                  1-Tap Pay
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 3: RECEIPT -->
+        <section class="step-view" id="stepView3" aria-labelledby="step3Heading">
+          <div class="card receipt-card" id="printableReceipt">
+            <div class="receipt-top">
+              <div class="receipt-check" aria-hidden="true">✓</div>
+              <div>
+                <span class="verified-badge" id="receiptStatusBadge">Payment Transaction Ready</span>
+                <h2 id="step3Heading">Payment Receipt</h2>
+                <p class="receipt-sub" id="receiptSubtitle">
+                  Prepared and verified with PayTail Spoof Shield.
+                </p>
+              </div>
+              <div class="receipt-amount-box">
+                <span class="meta-k">Total Paid</span>
+                <strong class="receipt-fiat" id="receiptFiatAmount">¥4,500</strong>
+                <span class="receipt-usdc" id="receiptUsdcAmount">Settled 29.72 USDC</span>
+              </div>
+            </div>
+
+            <dl class="receipt-grid" id="receiptDetailsGrid"></dl>
+
+            <details class="wire-inspect-box">
+              <summary>Verify On-Chain Transaction &amp; Simulation Logs</summary>
+              <div class="wire-meta" id="wireMetaBox"></div>
+              <pre class="wire-logs" id="wireLogsBox"></pre>
+            </details>
+
+            <div class="action-row receipt-actions no-print">
+              <button type="button" class="btn-secondary" id="printReceiptBtn">
+                Print / Save PDF Receipt
+              </button>
+              <button type="button" class="btn-secondary" id="downloadReceiptBtn">
+                Download Receipt JSON
+              </button>
+              <button type="button" class="btn-primary" id="startNewPaymentBtn">
+                Pay Another Invoice
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="compliance-footer no-print">
+        <div class="footer-attribution">
+          <a
+            href="https://www.coingecko.com/en/api"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cg-brand-link"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" fill="#8DC63F" />
+              <circle cx="14.5" cy="9.5" r="2.2" fill="#FFFFFF" />
+              <circle cx="15" cy="9.5" r="1" fill="#111827" />
+              <path d="M7.5 14.5C9.5 16.5 13.5 16.5 16.5 14" stroke="#111827" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <span>Powered by Coingecko API</span>
+          </a>
+          <span class="footer-dot" aria-hidden="true">·</span>
+          <a
+            href="https://www.geckoterminal.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link"
+          >
+            On-chain data provided by GeckoTerminal
+          </a>
+          <span class="footer-dot" aria-hidden="true">·</span>
+          <button type="button" class="footer-link-btn" id="openLegalModalBtn">
+            Terms, Privacy &amp; Risk Disclosure
+          </button>
+        </div>
+        <p class="footer-disclaimer">
+          Spendability &amp; safety badges are computed by PayTail — not CoinGecko fields. Not financial advice.
+        </p>
+      </footer>
+    </div>
+
+    <dialog class="legal-dialog" id="legalDialog" aria-labelledby="legalModalTitle">
+      <div class="legal-dialog-inner">
+        <div class="legal-dialog-head">
+          <h2 id="legalModalTitle">Terms, Privacy &amp; Risk Disclosure</h2>
+          <button type="button" class="close-btn" id="closeLegalModalBtn" aria-label="Close modal">✕</button>
+        </div>
+        <div id="legalModalBody" class="legal-dialog-body"></div>
+        <div class="legal-dialog-foot">
+          <button type="button" class="btn-primary" id="confirmLegalModalBtn">Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast hidden" id="toastBanner" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

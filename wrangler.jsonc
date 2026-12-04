@@ -1,0 +1,22 @@
+{
+  "name": "paytail-solana-checkout",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/actions.json"]
+  },
+  "vars": {
+    "APP_NAME": "PayTail",
+    "COINGECKO_BASE_URL": "https://pro-api.coingecko.com/api/v3",
+    "SOLANA_NETWORK": "mainnet-beta",
+    "SOLANA_MAINNET_RPC": "https://api.mainnet-beta.solana.com",
+    "SOLANA_DEVNET_RPC": "https://api.devnet.solana.com"
+  }
+}

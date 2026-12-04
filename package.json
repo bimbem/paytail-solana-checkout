@@ -1,0 +1,18 @@
+{
+  "name": "paytail-solana-checkout",
+  "version": "1.0.0",
+  "description": "PayTail: Consumer-friendly Solana Pay & Blink checkout in local currency with automatic spoof-token shielding and atomic Jupiter settlement.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node src/dev-server.ts",
+    "dev": "node src/dev-server.ts",
+    "test": "node --test test/*.test.ts",
+    "cf:dev": "wrangler dev --config wrangler.jsonc",
+    "cf:dry-run": "wrangler deploy --dry-run --outdir dist --config wrangler.jsonc",
+    "cf:types": "wrangler types"
+  }
+}
