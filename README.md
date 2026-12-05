@@ -49,3 +49,34 @@ No raw `/api/cg/*` proxy is exposed (explicitly returns `404`), and `/api/*` enf
 - [Powered by Coingecko API](https://www.coingecko.com/en/api)
 - [On-chain data provided by GeckoTerminal](https://www.geckoterminal.com)
 - *Spendability & safety badges are computed by PayTail — not CoinGecko fields. Not financial advice.*
+
+---
+
+## How Coingecko API is used
+
+PayTail uses CoinGecko API data behind server-side domain endpoints (`< 24h` TTL cache per CoinGecko API TOS §6; `30s` for FX/balances and `300s` for token security & pools):
+
+- **`GET /simple/price`**: Converts merchant invoice amounts live across 12 local currencies (`USD`, `EUR`, `GBP`, `MYR`, `NGN`, `PHP`, `AED`, `QAR`, `JPY`, `CAD`, `AUD`, `SGD`) into exact `USDC` and `SOL` settlement targets.
+- **`GET /onchain/wallets/{address}/balances?networks=solana`**: Loads a payer's Solana holdings in a single call, normalizing native SOL (`11111111111111111111111111111111`) and automatically quarantining unvalued look-alike/spoof tokens (`value_usd === null`) in PayTail's Spoof Shield tray.
+- **`GET /onchain/simple/networks/solana/token_price/{addresses}` & `/onchain/networks/solana/tokens/multi/{addresses}`**: Enriches live token prices and token logos in hybrid/Demo tier mode.
+- **`GET /onchain/networks/solana/tokens/{address}/info`**: Checks `freeze_authority`, `mint_authority`, `gt_score`, and honeypot flags before allowing a consumer to spend a token.
+- **`GET /onchain/networks/solana/tokens/{address}?include=top_pools`**: Compares invoice USD value against real Solana DEX `reserve_in_usd` depth so illiquid tokens cannot trigger surprise slippage.
+
+## How Solana is used
+
+- **Solana Pay URI & Pure-TS ISO 18004 SVG QR Generator (`src/core/qr.ts`, `src/core/solana.ts`):** Encodes standard `solana:<recipient>?amount=...&spl-token=...&reference=...&label=...` payment URIs for instant mobile wallet scanning.
+- **Dialect / Solana Actions & Blinks v2.2 (`GET /actions.json`, `GET|POST|OPTIONS /api/actions/pay/:id`):** Implements full `X-Action-Version: 2.2` and `X-Blockchain-Ids` headers so any PayTail invoice unfurls as an interactive Blink with 1-click token payment buttons.
+- **Atomic `VersionedTransaction` (v0) Settlement + Judge Devnet Sandbox:** Assembles live Mainnet Jupiter v6 swap-to-USDC transactions when executing live, alongside a 1-click **Judge Devnet Demo Mode** that builds a wire-valid v0 Solana transaction (`SystemProgram` + `SPL Memo` invoice receipt) and runs `simulateTransaction` against Solana Devnet RPC + `window.solana` (Phantom / Solflare) signing.
+
+---
+
+## Screenshots
+
+### Multi-Fiat Solana Pay Invoice & Dialect Blink
+![PayTail — 12-Currency Solana Pay QR & Solana Actions v2.2 Blink Generator](docs/screenshots/01-local-fiat-invoice-blink.svg)
+
+### Any-Token Picker & Automatic Spoof-Token Shield
+![PayTail — Spendable Long-Tail Token Picker with value_usd===null Spoof Quarantine](docs/screenshots/02-spoof-shield-token-picker.svg)
+
+### 1-Tap Atomic Settlement & Printable Local-Fiat Receipt
+![PayTail — Judge Devnet Sandbox & Timestamped Fiat + Onchain Receipt](docs/screenshots/03-settlement-fiat-receipt.svg)

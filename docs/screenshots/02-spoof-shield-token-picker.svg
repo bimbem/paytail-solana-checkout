@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#FAF9F5"/>
+  <rect x="24" y="24" width="1152" height="627" rx="18" fill="#FAF9F5" stroke="#E5E7EB" stroke-width="2"/>
+  <rect x="48" y="48" width="240" height="30" rx="15" fill="#FFFFFF" stroke="#059669" stroke-width="1.2"/>
+  <text x="66" y="68" fill="#059669" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">PAYTAIL · SPOOF SHIELD</text>
+  <text x="48" y="114" fill="#111827" font-family="Georgia, system-ui, sans-serif" font-size="30" font-weight="700">Spend Any Liquid Solana Token — Scam Look-Alikes Hidden</text>
+  <text x="48" y="144" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="15">Quarantines value_usd === null spoof tokens and blocks active freeze_authority or illiquid pools</text>
+  
+      <g transform="translate(48, 168)">
+        <rect width="260" height="104" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+        <text x="20" y="34" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">BEST TO SPEND</text>
+        <text x="20" y="72" fill="#059669" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700">JUP ($412)</text>
+        <text x="20" y="92" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="11">0.08% impact · Deep Orca/Raydium</text>
+      </g>
+
+      <g transform="translate(328, 168)">
+        <rect width="260" height="104" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+        <text x="20" y="34" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">ALSO SPENDABLE</text>
+        <text x="20" y="72" fill="#059669" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700">BONK ($195)</text>
+        <text x="20" y="92" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="11">0.14% impact · Freeze revoked</text>
+      </g>
+
+      <g transform="translate(608, 168)">
+        <rect width="260" height="104" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+        <text x="20" y="34" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">QUARANTINED SPOOFS</text>
+        <text x="20" y="72" fill="#DC2626" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700">2 Hidden</text>
+        <text x="20" y="92" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="11">value_usd: null look-alike drops</text>
+      </g>
+
+      <g transform="translate(888, 168)">
+        <rect width="260" height="104" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+        <text x="20" y="34" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">BLOCKED UNSAFE</text>
+        <text x="20" y="72" fill="#DC2626" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700">1 Frozen</text>
+        <text x="20" y="92" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="11">Active freeze_authority blocked</text>
+      </g>
+  <text x="48" y="322" fill="#DC2626" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="0.06em">VERIFIED SOLANA × COINGECKO TELEMETRY</text>
+  
+      <g transform="translate(48, 344)">
+        <rect width="1104" height="48" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+        <text x="20" y="30" fill="#111827" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600">Jupiter (JUP) · Spend 80.4 JUP</text>
+        <text x="340" y="30" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="14">GT Score 94 · Pool Reserve $14.2M · Freeze: None</text>
+        <text x="720" y="30" fill="#059669" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700">BEST TO SPEND</text>
+        <text x="940" y="30" fill="#111827" font-family="ui-monospace, Menlo, monospace" font-size="13">€85.00 Exact</text>
+      </g>
+
+      <g transform="translate(48, 402)">
+        <rect width="1104" height="48" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+        <text x="20" y="30" fill="#111827" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600">Bonk (BONK) · Spend 2.91M BONK</text>
+        <text x="340" y="30" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="14">GT Score 91 · Pool Reserve $9.8M · Freeze: None</text>
+        <text x="720" y="30" fill="#059669" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700">READY (<0.2%)</text>
+        <text x="940" y="30" fill="#111827" font-family="ui-monospace, Menlo, monospace" font-size="13">€85.00 Exact</text>
+      </g>
+
+      <g transform="translate(48, 460)">
+        <rect width="1104" height="48" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+        <text x="20" y="30" fill="#111827" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600">Fake-USDC Airdrop (Spoof)</text>
+        <text x="340" y="30" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="14">CoinGecko value_usd === null · Unverified look-alike</text>
+        <text x="720" y="30" fill="#DC2626" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700">QUARANTINED</text>
+        <text x="940" y="30" fill="#111827" font-family="ui-monospace, Menlo, monospace" font-size="13">Hidden Safely</text>
+      </g>
+  <line x1="48" y1="594" x2="1152" y2="594" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="48" y="624" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="12">Plain-English consumer protection powered by CoinGecko Wallet Balances, Token Info & Top Pools.</text>
+  <text x="835" y="624" fill="#059669" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Powered by Coingecko API · GeckoTerminal</text>
+</svg>

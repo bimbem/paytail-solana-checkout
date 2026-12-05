@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#FAF9F5"/>
+  <rect x="24" y="24" width="1152" height="627" rx="18" fill="#FAF9F5" stroke="#E5E7EB" stroke-width="2"/>
+  <rect x="48" y="48" width="240" height="30" rx="15" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="66" y="68" fill="#4F46E5" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">STEP 3 · VERIFIED RECEIPT</text>
+  <text x="48" y="114" fill="#111827" font-family="Georgia, system-ui, sans-serif" font-size="30" font-weight="700">Atomic Settlement & Downloadable Tax/Expense Receipt</text>
+  <text x="48" y="144" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="15">Supports Mainnet Jupiter v6 atomic swap->USDC and 1-Click Judge Devnet Demo Mode with RPC simulation</text>
+  
+      <g transform="translate(48, 168)">
+        <rect width="260" height="104" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+        <text x="20" y="34" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">PAID BY CUSTOMER</text>
+        <text x="20" y="72" fill="#111827" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700">80.42 JUP</text>
+        <text x="20" y="92" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="11">Equivalent to €85.00 EUR</text>
+      </g>
+
+      <g transform="translate(328, 168)">
+        <rect width="260" height="104" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+        <text x="20" y="34" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">MERCHANT RECEIVED</text>
+        <text x="20" y="72" fill="#059669" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700">91.90 USDC</text>
+        <text x="20" y="92" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="11">Settled atomically on Solana</text>
+      </g>
+
+      <g transform="translate(608, 168)">
+        <rect width="260" height="104" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+        <text x="20" y="34" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">DEVNET SANDBOX SIM</text>
+        <text x="20" y="72" fill="#4F46E5" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700">SUCCESS</text>
+        <text x="20" y="92" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="11">Simulated via Solana Devnet RPC</text>
+      </g>
+
+      <g transform="translate(888, 168)">
+        <rect width="260" height="104" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+        <text x="20" y="34" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">RECEIPT EXPORT</text>
+        <text x="20" y="72" fill="#059669" font-family="ui-monospace, Menlo, monospace" font-size="26" font-weight="700">HTML / PRINT</text>
+        <text x="20" y="92" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="11">Timestamped CoinGecko FX rate</text>
+      </g>
+  <text x="48" y="322" fill="#059669" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="0.06em">VERIFIED SOLANA × COINGECKO TELEMETRY</text>
+  
+      <g transform="translate(48, 344)">
+        <rect width="1104" height="48" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+        <text x="20" y="30" fill="#111827" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600">CoinGecko FX Rate Lock</text>
+        <text x="340" y="30" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="14">1 EUR = 1.0812 USDC · Timestamped ISO-8601</text>
+        <text x="720" y="30" fill="#059669" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700">ATTRIBUTED</text>
+        <text x="940" y="30" fill="#111827" font-family="ui-monospace, Menlo, monospace" font-size="13">TTL <= 30s</text>
+      </g>
+
+      <g transform="translate(48, 402)">
+        <rect width="1104" height="48" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+        <text x="20" y="30" fill="#111827" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="600">Solana v0 Wire Payload</text>
+        <text x="340" y="30" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="14">VersionedTransaction (0x80) + Reference Pubkey + Memo</text>
+        <text x="720" y="30" fill="#4F46E5" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="700">SIMULATED OK</text>
+        <text x="940" y="30" fill="#111827" font-family="ui-monospace, Menlo, monospace" font-size="13">Phantom / Blink</text>
+      </g>
+  <line x1="48" y1="594" x2="1152" y2="594" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="48" y="624" fill="#6B7280" font-family="system-ui, -apple-system, sans-serif" font-size="12">Powered by Coingecko API · On-chain data provided by GeckoTerminal</text>
+  <text x="835" y="624" fill="#4F46E5" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Powered by Coingecko API · GeckoTerminal</text>
+</svg>
