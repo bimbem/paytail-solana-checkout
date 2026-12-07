@@ -681,23 +681,81 @@ h3 {
 .blink-buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   padding: 8px 14px 14px;
 }
 
-.blink-cta-chip {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 6px 10px;
+.blink-cta-btn {
+  appearance: none;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 13px;
   border-radius: 8px;
-  background: var(--indigo);
-  color: #fff;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
 }
 
-.blink-cta-chip.muted {
-  background: var(--surface-subtle);
+.blink-cta-btn.primary {
+  background: var(--indigo);
+  color: #fff;
+  border: 1px solid var(--indigo);
+  box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
+}
+
+.blink-cta-btn.primary:hover {
+  background: #4338ca;
+  border-color: #4338ca;
+  transform: translateY(-1px);
+}
+
+.blink-cta-btn.secondary {
+  background: #ffffff;
   color: var(--ink);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.06);
+}
+
+.blink-cta-btn.secondary:hover {
+  border-color: var(--indigo);
+  color: var(--indigo);
+  background: var(--indigo-soft);
+  transform: translateY(-1px);
+}
+
+.blink-cta-btn:active {
+  transform: translateY(0);
+}
+
+.blink-cta-btn:focus-visible {
+  outline: 2px solid rgba(79, 70, 229, 0.35);
+  outline-offset: 2px;
+}
+
+.wallet-connect-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.wallet-install-hint {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.wallet-install-hint a {
+  color: var(--indigo);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.wallet-install-hint a:hover {
+  text-decoration: underline;
 }
 
 /* Step 2: Wallet & Token Selector */
@@ -1230,12 +1288,15 @@ h3 {
   position: fixed;
   bottom: 24px;
   right: 24px;
+  max-width: min(460px, calc(100vw - 32px));
   background: var(--ink);
   color: #ffffff;
-  padding: 10px 16px;
+  padding: 11px 16px;
   border-radius: var(--radius-sm);
   font-size: 13px;
   font-weight: 600;
+  line-height: 1.4;
+  word-break: break-word;
   box-shadow: 0 10px 25px rgba(17, 24, 39, 0.25);
   z-index: 50;
 }

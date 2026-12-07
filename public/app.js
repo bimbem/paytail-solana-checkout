@@ -158,6 +158,12 @@ function applyActiveInvoice(invoice) {
   el('blinkSubText').textContent = `≈ ${invoice.usdcAmount.toFixed(2)} USDC · Automatic Spoof Shield`;
   el('blinkTitle').textContent = `Pay ${invoice.merchantName} · ${fiatFormatted}`;
   el('blinkDescription').textContent = `${invoice.memo}. Settles ${invoice.usdcAmount.toFixed(2)} USDC to merchant using your safest liquid Solana token.`;
+  if (el('blinkBtnSol')) {
+    el('blinkBtnSol').textContent = `Pay with SOL (~${invoice.solAmount.toFixed(3)})`;
+  }
+  if (el('blinkBtnUsdc')) {
+    el('blinkBtnUsdc').textContent = `Pay with USDC (${invoice.usdcAmount.toFixed(2)})`;
+  }
 
   el('step2MerchantName').textContent = invoice.merchantName;
   el('step2Memo').textContent = invoice.memo;
@@ -564,8 +570,7 @@ async function boot() {
       }
     });
 
-    el('continueToPayBtn').addEventListener('click', async () => {
-      // Auto-sync edited invoice fields if changed before proceeding
+    async function syncDirtyInvoiceIfNeeded() {
       const inv = state.activeInvoice;
       const dirty =
         !inv ||
@@ -575,28 +580,86 @@ async function boot() {
         Number(inv.fiatAmount) !== Number(el('fiatAmountInput').value) ||
         inv.recipient !== el('recipientInput').value;
 
-      if (dirty) {
-        try {
-          const res = await apiJson('/api/invoices', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              merchantName: el('merchantNameInput').value,
-              memo: el('memoInput').value,
-              fiatAmount: Number(el('fiatAmountInput').value),
-              fiatCurrency: el('fiatCurrencySelect').value,
-              recipient: el('recipientInput').value,
-            }),
-          });
-          state.invoices.unshift(res.invoice);
-          applyActiveInvoice(res.invoice);
-        } catch (err) {
-          showToast(err.message);
-          return;
-        }
+      if (!dirty) return true;
+      try {
+        const res = await apiJson('/api/invoices', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            merchantName: el('merchantNameInput').value,
+            memo: el('memoInput').value,
+            fiatAmount: Number(el('fiatAmountInput').value),
+            fiatCurrency: el('fiatCurrencySelect').value,
+            recipient: el('recipientInput').value,
+          }),
+        });
+        state.invoices.unshift(res.invoice);
+        applyActiveInvoice(res.invoice);
+        return true;
+      } catch (err) {
+        showToast(err.message);
+        return false;
       }
+    }
+
+    el('continueToPayBtn').addEventListener('click', async () => {
+      if (!(await syncDirtyInvoiceIfNeeded())) return;
       setStep(2);
       await scanActiveWallet();
+    });
+
+    document.querySelectorAll('[data-blink-token]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        if (!(await syncDirtyInvoiceIfNeeded())) return;
+        const choice = btn.dataset.blinkToken;
+        // If user chose USDC and current demo wallet doesn't hold USDC, switch to RWA/USDC wallet preset if not connected
+        if (choice === 'USDC' && !state.connectedWalletProvider && state.walletPresets.length > 1) {
+          const usdcPreset = state.walletPresets.find((p) => /rwa|usdc|stock/i.test(`${p.label} ${p.subtitle}`));
+          if (usdcPreset && state.walletAddress !== usdcPreset.address) {
+            state.walletAddress = usdcPreset.address;
+            el('walletAddressInput').value = state.walletAddress;
+            renderWalletPresets();
+          }
+        }
+        setStep(2);
+        await scanActiveWallet();
+
+        if (state.scanResult?.spendableTokens?.length) {
+          if (choice === 'SOL') {
+            const solTok = state.scanResult.spendableTokens.find((t) => t.symbol.toUpperCase() === 'SOL');
+            if (solTok) state.selectedToken = solTok;
+          } else if (choice === 'USDC') {
+            const usdcTok = state.scanResult.spendableTokens.find((t) => t.symbol.toUpperCase() === 'USDC');
+            if (usdcTok) state.selectedToken = usdcTok;
+          } else {
+            state.selectedToken = state.scanResult.bestToSpend || state.scanResult.spendableTokens[0];
+          }
+          updateSelectedTokenUI();
+        }
+
+        // Also invoke Solana Actions v2.2 Blink POST endpoint to verify live Blink wire assembly
+        const inv = state.activeInvoice;
+        const mintParam =
+          choice === 'SOL'
+            ? '11111111111111111111111111111111'
+            : choice === 'USDC'
+              ? 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'
+              : 'auto';
+        try {
+          const actionResp = await apiJson(
+            `/api/actions/pay/${encodeURIComponent(inv.id)}?token=${encodeURIComponent(mintParam)}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ account: state.walletAddress }),
+            },
+          );
+          showToast(actionResp.message || `Blink ready: paying with ${state.selectedToken?.symbol || choice}`);
+        } catch {
+          showToast(`Selected ${state.selectedToken?.symbol || 'safe token'} — click Pay below to complete.`);
+        }
+        el('payNowBtn')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
     });
 
     el('copyShareBtn').addEventListener('click', async () => {

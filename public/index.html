@@ -199,10 +199,10 @@
                       Settles USDC to merchant using your safest liquid token.
                     </p>
                   </div>
-                  <div class="blink-buttons" id="blinkButtonsPreview">
-                    <span class="blink-cta-chip">1-Tap Best Safe Token</span>
-                    <span class="blink-cta-chip muted">Pay with SOL</span>
-                    <span class="blink-cta-chip muted">Pay with USDC</span>
+                  <div class="blink-buttons" id="blinkButtonsPreview" role="group" aria-label="Interactive Blink Quick-Pay Actions">
+                    <button type="button" class="blink-cta-btn primary" data-blink-token="auto" id="blinkBtnAuto">1-Tap Best Safe Token</button>
+                    <button type="button" class="blink-cta-btn secondary" data-blink-token="SOL" id="blinkBtnSol">Pay with SOL</button>
+                    <button type="button" class="blink-cta-btn secondary" data-blink-token="USDC" id="blinkBtnUsdc">Pay with USDC</button>
                   </div>
                 </div>
               </div>
@@ -232,9 +232,14 @@
                 <span class="eyebrow">Step 2 · Automatic Safety &amp; Balance Scan</span>
                 <h2 id="step2Heading">Pick any safe token in your wallet</h2>
               </div>
-              <button type="button" class="btn-secondary" id="connectBrowserWalletBtn">
-                Connect Phantom / Solflare
-              </button>
+              <div class="wallet-connect-stack">
+                <button type="button" class="btn-secondary" id="connectBrowserWalletBtn">
+                  Connect Phantom / Solflare
+                </button>
+                <span class="wallet-install-hint">
+                  No wallet yet? Install <a href="https://phantom.com/download" target="_blank" rel="noopener noreferrer">Phantom ↗</a> or <a href="https://solflare.com/download" target="_blank" rel="noopener noreferrer">Solflare ↗</a>
+                </span>
+              </div>
             </div>
 
             <div class="wallet-presets" id="walletPresetsRow" aria-label="Demo consumer wallets"></div>
