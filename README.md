@@ -1,5 +1,7 @@
 # PayTail (`paytail-solana-checkout`)
 
+**Live App:** https://paytail-solana-checkout.pinnaclefi-app.workers.dev
+
 > **Pay any Solana Pay invoice or X Blink in local currency using whatever long-tail Solana token you already hold — with automatic spoof-token shielding and atomic Jupiter settlement.**
 
 Built for **Track 3 (Consumer Apps)** of the Long Tail Solana × CoinGecko API Hackathon with a light-first editorial fintech checkout UX (Stripe / Wise / Cash App aesthetic) and **zero npm package dependencies** (runs natively on **Node v24+** and **Cloudflare Workers** via `wrangler`).
