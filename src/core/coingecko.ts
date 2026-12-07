@@ -434,6 +434,29 @@ export class CoinGeckoClient {
             imageUrl: item.image_url ? String(item.image_url) : null,
           });
         }
+
+        // If walletAddress is one of the 3 curated Demo Scenario Presets and holds < 2 tokens or < $25 on mainnet,
+        // hydrate the demo scenario's showcase portfolio priced live via CoinGecko /onchain/simple/networks/solana/token_price!
+        const preset = SAMPLE_WALLET_BALANCES[walletAddress];
+        const totalLiveUsd = parsed.reduce((sum, h) => sum + (h.valueUsd ?? 0), 0);
+        if (preset && (parsed.length < 2 || totalLiveUsd < 25)) {
+          const hydrated = preset.map((h) => ({ ...h }));
+          const realMints = hydrated.filter((h) => h.valueUsd !== null).map((h) => h.normalizedAddress);
+          const livePrices = await this.getOnchainTokenPrices(realMints);
+          endpointsUsed.push(...livePrices.endpointsUsed);
+          if (livePrices.liveSucceeded) {
+            for (const h of hydrated) {
+              if (h.valueUsd === null) continue;
+              const lp = livePrices.pricesUsd.get(h.normalizedAddress);
+              if (lp !== undefined) {
+                h.priceUsd = lp;
+                h.valueUsd = Number((h.balance * lp).toFixed(4));
+              }
+            }
+          }
+          return hydrated;
+        }
+
         return parsed;
       });
 
